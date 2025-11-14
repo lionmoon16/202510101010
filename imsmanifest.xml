@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="PythonH5PCourseV10" version="1.2"
+ xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+ xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2
+                     imscp_rootv1p1p2.xsd
+                     http://www.adlnet.org/xsd/adlcp_rootv1p2
+                     adlcp_rootv1p2.xsd">
+ <organizations default="ORG1">
+  <organization identifier="ORG1">
+   <title>Python 程式設計入門 v10（任務＋星星＋期末挑戰）</title>
+   <item identifier="I1" identifierref="R1"><title>單元 A</title></item>
+   <item identifier="I2" identifierref="R2"><title>單元 B</title></item>
+   <item identifier="I3" identifierref="R3"><title>單元 C</title></item>
+   <item identifier="I4" identifierref="R4"><title>單元 D</title></item>
+   <item identifier="I5" identifierref="R5"><title>Final 期末大挑戰</title></item>
+  </organization>
+ </organizations>
+ <resources>
+   <resource identifier="R1" type="webcontent" adlcp:scormtype="sco" href="lesson1.html">
+     <file href="lesson1.html"/><file href="style.css"/><file href="scorm_api.js"/>
+   </resource>
+   <resource identifier="R2" type="webcontent" adlcp:scormtype="sco" href="lesson2.html">
+     <file href="lesson2.html"/><file href="style.css"/><file href="scorm_api.js"/>
+   </resource>
+   <resource identifier="R3" type="webcontent" adlcp:scormtype="sco" href="lesson3.html">
+     <file href="lesson3.html"/><file href="style.css"/><file href="scorm_api.js"/>
+   </resource>
+   <resource identifier="R4" type="webcontent" adlcp:scormtype="sco" href="lesson4.html">
+     <file href="lesson4.html"/><file href="style.css"/><file href="scorm_api.js"/>
+   </resource>
+   <resource identifier="R5" type="webcontent" adlcp:scormtype="sco" href="lesson5.html">
+     <file href="lesson5.html"/><file href="style.css"/><file href="scorm_api.js"/>
+   </resource>
+ </resources>
+</manifest>

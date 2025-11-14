@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>單元 B：條件判斷（if / else）</title>
+<link rel="stylesheet" href="style.css">
+<script src="scorm_api.js"></script>
+</head>
+<body onload="LMSInitialize()">
+<header>單元 B：條件判斷（if / else）</header>
+<div class="container">
+  <h2>情境延伸：依飲料種類顯示不同訊息</h2>
+  <p>延續前一單元，我們已經能儲存顧客點的飲料，現在希望：</p>
+  <ul>
+    <li>如果顧客點的是「冰咖啡」，顯示特別的出杯提醒。</li>
+    <li>其他飲料則顯示一般出杯訊息。</li>
+  </ul>
+
+  <p>範例程式：</p>
+  <pre><code>drink = input("請輸入飲料名稱：")
+if drink == "冰咖啡":
+    print("請稍候，正在準備冰咖啡！")
+else:
+    print("好的，您的飲料即將製作。")</code></pre>
+
+  <h3>互動測驗：條件判斷</h3>
+  <p>請根據剛剛的說明，回答以下問題：</p>
+  <div id="quiz"></div>
+  <div id="result" class="result"></div>
+  <p>系統會依你的答題結果計算分數並回傳到學習平台（60% 以上視為通過），同時給予對應星星。</p>
+
+  <br>
+  <a href="index.html" class="button" onclick="LMSFinish()">返回首頁</a>
+  <a href="lesson3.html" class="button">前往單元 C：迴圈＋Debug</a>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "1. 在下列程式中，什麼情況下會印出「請稍候，正在準備冰咖啡！」？\n\n" +
+       "drink = input('請輸入飲料名稱：')\n" +
+       "if drink == '冰咖啡':\n" +
+       "    print('請稍候，正在準備冰咖啡！')",
+    choices: [
+      "當使用者輸入 冰紅茶",
+      "當使用者輸入 冰咖啡",
+      "當使用者沒有輸入任何東西",
+      "永遠不會印出"
+    ],
+    answer: 1
+  },
+  {
+    q: "2. 若要處理「多種不同的條件」，例如：冰咖啡、熱拿鐵、果汁，各自顯示不同訊息，最適合使用哪一個關鍵字？",
+    choices: ["if", "else", "elif", "print"],
+    answer: 2
+  },
+  {
+    q: "3. 當 if 條件不成立時，哪一個關鍵字會執行備用的程式？",
+    choices: ["elif", "else", "for", "input"],
+    answer: 1
+  }
+];
+
+function renderQuiz() {
+  const container = document.getElementById('quiz');
+  container.innerHTML = "";
+  questions.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    const p = document.createElement('p');
+    p.textContent = item.q;
+    div.appendChild(p);
+    item.choices.forEach((choice, i) => {
+      const label = document.createElement('label');
+      label.style.display = 'block';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'q' + idx;
+      input.value = i;
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(' ' + choice));
+      div.appendChild(label);
+    });
+    container.appendChild(div);
+  });
+  const btn = document.createElement('button');
+  btn.textContent = "提交答案";
+  btn.className = "button";
+  btn.onclick = gradeQuiz;
+  container.appendChild(btn);
+}
+
+function gradeQuiz() {
+  let score = 0;
+  questions.forEach((item, idx) => {
+    const selected = document.querySelector("input[name='q" + idx + "']:checked");
+    if (selected && parseInt(selected.value) === item.answer) {
+      score++;
+    }
+  });
+  const percent = Math.round((score / questions.length) * 100);
+  const resultDiv = document.getElementById('result');
+  resultDiv.textContent = "您答對 " + score + " / " + questions.length + " 題（" + percent + "%）";
+
+  // SCORM 成績
+  LMSSetScore(percent);
+
+  // 星星規則：3 顆 = 100%、2 顆 = 60~99%、1 顆 = 1~59%、0 顆 = 0
+  let stars = 0;
+  if (percent === 100) stars = 3;
+  else if (percent >= 60) stars = 2;
+  else if (percent > 0) stars = 1;
+  else stars = 0;
+  localStorage.setItem("stars_B", String(stars));
+}
+renderQuiz();
+</script>
+</body>
+</html>

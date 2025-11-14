@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>單元 C：迴圈（for / while）＋ Debug 訓練</title>
+<link rel="stylesheet" href="style.css">
+<script src="scorm_api.js"></script>
+</head>
+<body onload="LMSInitialize()">
+<header>單元 C：迴圈（for / while）＋ Debug 訓練</header>
+<div class="container">
+<h2>🔁 迴圈複習</h2>
+<p>for 與 while 可用來處理多杯飲料的製作流程。</p>
+
+<h3>🐞 Debug 訓練：找錯誤</h3>
+<p>以下程式碼有錯，請找出問題：</p>
+
+<pre><code>for i in range(3)
+    print("正在製作第", i+1, "杯飲料")</code></pre>
+
+<div id="quiz"></div>
+<div id="result" class="result"></div>
+
+<br>
+<a href="index.html" class="button" onclick="LMSFinish()">返回首頁</a>
+<a href="lesson4.html" class="button">前往單元 D：資料結構</a>
+</div>
+
+<script>
+const questionsC = [
+  {
+    q: "上述程式錯在哪裡？（可複選）",
+    choices: ["少了冒號 :", "print 縮排錯誤", "i 沒有自增", "range() 使用錯誤"],
+    answers: [0] 
+  },
+  {
+    q: "修正為 `for i in range(3):` 並加上正確縮排後，會印出幾次訊息？",
+    choices: ["1 次", "2 次", "3 次", "無限次"],
+    answers: [2]
+  }
+];
+
+function renderQuizC() {
+  const container = document.getElementById('quiz');
+  container.innerHTML = "";
+  questionsC.forEach((item, idx) => {
+    const d = document.createElement('div');
+    d.className = "quiz-question";
+    const p = document.createElement('p');
+    p.textContent = item.q;
+    d.appendChild(p);
+    item.choices.forEach((ch,i)=>{
+      const label = document.createElement('label');
+      label.style.display = "block";
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.name = 'q' + idx;
+      input.value = i;
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(" " + ch));
+      d.appendChild(label);
+    });
+    container.appendChild(d);
+  });
+  const btn = document.createElement('button');
+  btn.textContent = "提交答案";
+  btn.className = "button";
+  btn.onclick = grade;
+  container.appendChild(btn);
+}
+function grade(){
+  let score=0;
+  questionsC.forEach((item,idx)=>{
+    const selected = Array.from(document.querySelectorAll("input[name='q"+idx+"']:checked")).map(x=>parseInt(x.value));
+    const correct = JSON.stringify(selected.sort())===JSON.stringify(item.answers.slice().sort());
+    if(correct) score++;
+  });
+  document.getElementById('result').textContent = "您答對 "+score+" / "+questionsC.length+" 題";
+
+  // 星星：2 顆 = 全對，1 顆 = 只對一題，其餘 0
+  let stars = 0;
+  if (score === questionsC.length) stars = 2;
+  else if (score > 0) stars = 1;
+  else stars = 0;
+  localStorage.setItem("stars_C", String(stars));
+}
+renderQuizC();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>單元 D：資料結構（List / Dictionary）</title>
+<link rel="stylesheet" href="style.css">
+<script src="scorm_api.js"></script>
+</head>
+<body onload="LMSInitialize()">
+<header>單元 D：資料結構（List / Dictionary）</header>
+<div class="container">
+<h2>🎬 情境導入：咖啡店收到 20 杯團體訂單！</h2>
+<p>今天咖啡店突然收到大量訂單，我們需要用 Python 快速整理所有飲料資訊。</p>
+
+<h2>📌 List（清單）</h2>
+<pre><code>drinks = ["冰咖啡", "紅茶拿鐵", "熱奶茶"]</code></pre>
+
+<h2>📌 Dictionary（字典）</h2>
+<pre><code>menu = {"冰咖啡":55, "紅茶拿鐵":60, "熱奶茶":45}</code></pre>
+
+<h3>🧪 小測驗（不回傳成績）</h3>
+<div id="quizD"></div>
+<div id="resultD" class="result"></div>
+
+<br>
+<a href="index.html" class="button" onclick="LMSFinish()">返回首頁</a>
+<a href="lesson5.html" class="button">前往 Final：期末大挑戰</a>
+</div>
+
+<script>
+const QD = [
+ {q:"以下哪個是合法 list？",choices:["{a,b}","[a,b]","(a,b)","list a,b"],answer:1},
+ {q:"drinks=['冰','紅','熱'] 第三項是？",choices:["冰","紅","熱","None"],answer:2}
+];
+
+function renderD(){
+ const c=document.getElementById('quizD');
+ QD.forEach((it,idx)=>{
+   let d=document.createElement('div');
+   d.className = "quiz-question";
+   let p=document.createElement('p');
+   p.textContent = it.q;
+   d.appendChild(p);
+   it.choices.forEach((ch,i)=>{
+     const label=document.createElement('label');
+     label.style.display="block";
+     const input=document.createElement('input');
+     input.type="radio";
+     input.name="qd"+idx;
+     input.value=i;
+     label.appendChild(input);
+     label.appendChild(document.createTextNode(" "+ch));
+     d.appendChild(label);
+   });
+   c.appendChild(d);
+ });
+ const b=document.createElement('button');
+ b.textContent="提交答案"; b.className="button";
+ b.onclick=gradeD; c.appendChild(b);
+}
+function gradeD(){
+ let score=0;
+ QD.forEach((it,idx)=>{
+  const sel=document.querySelector("input[name='qd"+idx+"']:checked");
+  if(sel && parseInt(sel.value)==it.answer) score++;
+ });
+ document.getElementById('resultD').textContent = "得分："+score+"/"+QD.length;
+ // 星星：全對 3 顆，1 題對 2 顆，0 題對 1 顆
+ let stars = 1;
+ if (score === QD.length) stars = 3;
+ else if (score === 1) stars = 2;
+ localStorage.setItem("stars_D", String(stars));
+}
+renderD();
+</script>
+</body>
+</html>

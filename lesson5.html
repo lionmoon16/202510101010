@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Final：期末大挑戰 - 完成點餐系統</title>
+<link rel="stylesheet" href="style.css">
+<script src="scorm_api.js"></script>
+<style>
+.challenge-box{
+  background:#fef3c7;
+  padding:20px;
+  border-radius:12px;
+  border-left:6px solid #f59e0b;
+  margin-bottom:18px;
+}
+.code-hint{
+  background:#111827;
+  color:#e5e7eb;
+  padding:16px;
+  border-radius:10px;
+  font-family: Consolas, monospace;
+  font-size:0.9rem;
+  overflow-x:auto;
+}
+</style>
+</head>
+<body onload="LMSInitialize()">
+<header>Final：期末大挑戰 - 完成點餐系統</header>
+<div class="container">
+<div class="challenge-box">
+<h2>🏁 期末任務說明</h2>
+<p>請整合前面所有單元的能力，完成一個「咖啡店點餐系統」。系統至少要做到：</p>
+<ol>
+<li>詢問顧客姓名</li>
+<li>可以輸入多杯飲料的名稱</li>
+<li>使用 dictionary 計算總金額</li>
+<li>使用迴圈逐一處理每一杯飲料</li>
+<li>最後印出顧客姓名、飲料清單與總金額</li>
+</ol>
+</div>
+
+<h3>💡 參考範例（可自行修改或延伸）</h3>
+<pre class="code-hint"><code>menu = {"冰咖啡":55, "紅茶拿鐵":60, "熱奶茶":45, "珍珠奶茶":65}
+
+name = input("請輸入姓名： ")
+cups = int(input("請輸入飲料杯數： "))
+
+drinks = []
+total = 0
+
+for i in range(cups):
+    item = input("請輸入第 %d 杯飲料：" % (i+1))
+    drinks.append(item)
+    total += menu.get(item, 0)
+
+print("=== 點餐明細 ===")
+print("顧客：", name)
+print("飲料列表：", drinks)
+print("總金額：", total, "元")</code></pre>
+
+<h3>✅ 我完成了這個挑戰！</h3>
+<p>當你在自己的電腦上成功執行並測試這個系統後，可以按下下面的按鈕，為自己解鎖最終成就與星星。</p>
+
+<button class="button" onclick="finishChallenge()">我已完成期末大挑戰</button>
+<p id="status" class="result"></p>
+
+<br>
+<a href="index.html" class="button" onclick="LMSFinish()">返回首頁</a>
+</div>
+
+<script>
+function finishChallenge(){
+  // 最終星星直接給 3 顆
+  localStorage.setItem("stars_Final","3");
+  document.getElementById("status").textContent = "恭喜你完成期末大挑戰！回到首頁查看你的成就徽章與星星總數。";
+}
+</script>
+</body>
+</html>
